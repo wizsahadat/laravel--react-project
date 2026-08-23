@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;400;500;600&display=swap');
+
+:root {
+  --emerald: #0d9f6e;
+  --emerald-dark: #076b49;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f0fdf8;
+  color: #0d1117;
+  margin: 0;
+}
+
+h1, h2, h3, .font-syne { font-family: 'Syne', sans-serif; }
+.font-serif-italic { font-family: 'Instrument Serif', serif; font-style: italic; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--emerald); border-radius: 3px; }
+
+.gradient-text {
+  background: linear-gradient(135deg, #0d9f6e, #076b49);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-brand {
+  background: linear-gradient(135deg, #0d9f6e, #076b49);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeUp { animation: fadeUp 0.6s ease both; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 18px; height: 18px; border-radius: 9999px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+.medicine-card { transition: all .3s cubic-bezier(.4,0,.2,1); }
+.medicine-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(13,159,110,0.15); border-color: rgba(13,159,110,0.3); }
+
+.category-tile { transition: all .3s; }
+.category-tile:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(13,159,110,0.15); }
+
+/* ── Off-canvas nav sidebar (hamburger menu) ── */
+.nav-sidebar-overlay {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(2px);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
+}
+.nav-sidebar-overlay.active { opacity: 1; visibility: visible; }
+
+.nav-sidebar {
+  position: fixed;
+  top: 0; right: -100%;
+  width: min(340px, 86vw);
+  height: 100vh;
+  background: linear-gradient(165deg, #0a2e1e 0%, #0d4a32 60%, #0a3d28 100%);
+  z-index: 91;
+  transition: all 0.4s ease-in-out;
+  box-shadow: -8px 0 32px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+}
+.nav-sidebar.active { right: 0; }
+
+.nav-sidebar .nav-link {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.9rem 1.5rem;
+  color: rgba(255,255,255,0.75);
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  border-left: 3px solid transparent;
+  transition: all 0.25s ease;
+}
+.nav-sidebar .nav-link:hover,
+.nav-sidebar .nav-link.active {
+  color: #fff;
+  background: rgba(13,159,110,0.18);
+  border-left-color: #0d9f6e;
+}
+
+/* ── Expandable accordion project panels ── */
+.panel-row {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+.panel {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border-radius: 1.25rem;
+  border: 2px solid rgba(13,159,110,0.1);
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex 0.5s ease-in-out, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+.panel.expanded {
+  flex: 3;
+  box-shadow: 0 16px 40px rgba(13,159,110,0.15);
+  cursor: default;
+}
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  gap: 0.75rem;
+}
+.panel-toggle-icon {
+  transition: transform 0.4s ease-in-out;
+  flex-shrink: 0;
+}
+.panel.expanded .panel-toggle-icon { transform: rotate(45deg); }
+
+.panel-body {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease-in-out, opacity 0.4s ease-in-out;
+  padding: 0 1.5rem;
+}
+.panel.expanded .panel-body {
+  max-height: 420px;
+  opacity: 1;
+  padding: 0 1.5rem 1.5rem;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .panel-row { flex-direction: column; }
+  .panel { flex: none !important; }
+  .panel.expanded .panel-body { max-height: 320px; }
+}
